@@ -66,7 +66,7 @@ def add_soccer(soccers):
         except ValueError:
             print("Số trận thi đấu là số nguyên.")
 
-        if new_soccer['matches'] < 0 and new_soccer['matches'] > 50:
+        if new_soccer['matches'] < 0 or new_soccer['matches'] > 50:
             print("Số trận thi đấu nằm trong khoảng 0 đến 50")
         else:
             break
@@ -111,7 +111,7 @@ def update_soccer(soccers):
                     except ValueError:
                         print("Số trận thi đấu là số nguyên.")
 
-                    if s['matches'] < 0 and s['matches'] > 50:
+                    if new_soccer['matches'] < 0 or new_soccer['matches'] > 50:
                         print("Số trận thi đấu nằm trong khoảng 0 đến 50")
                     else:
                         break
@@ -211,6 +211,28 @@ def search_soccer(soccers):
         else:
             print("Lựa chọn không hợp lệ.")
 
+def statistical_score(soccers):
+    star = 0
+    tru_cot = 0
+    du_bi = 0
+    thanh_ly = 0
+
+    for i in soccers:
+    if i['rank'] == 'Ngôi sao đẳng cấp':
+        star += 1
+    elif i['rank'] == 'Trụ cột đội bóng':
+        tru_cot += 1
+    elif i['rank'] == 'Dự bị chiến lược':
+        du_bi += 1
+    else:
+        thanh_ly += 1
+    print("=== THỐNG KÊ ===")
+    print(f"Ngôi sao đẳng cấp: {star}")
+    print(f"Trụ cột đội bóng: {tru_cot}")
+    print(f"Dự bị chiến lược: {du_bi}")
+    print(f"Cần thanh lý / Cho mượn: {thanh_ly}")
+    
+
 while True:
     print("""
 === QUẢN LÝ CẦU THỦ ===
@@ -220,11 +242,10 @@ while True:
 4. Xóa cầu thủ (Thanh lý hợp đông)
 5. Tìm kiếm cầu thủ
 6. Thống kê phân loại phong độ
-7. Đánh giá phong độ tự động
-8. Thoát chương trình
+7. Thoát chương trình
 """)
     
-    choice = int(input("Chọn chức năng (1-8): "))
+    choice = int(input("Chọn chức năng (1-7): "))
 
     match choice:
         case 1:
@@ -241,8 +262,11 @@ while True:
 
         case 5:
             search_soccer(list_soccer)
+
+        case 6:
+            statistical_score(list_soccer)
         
-        case 8:
+        case 7:
             print("Đã thoát chương trình.")
             break
         
